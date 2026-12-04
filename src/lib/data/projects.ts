@@ -84,7 +84,12 @@ export const projects: Project[] = [
 			start: { label: 'Jan 2026', datetime: '2026-01' },
 			end: { label: 'Apr 2026', datetime: '2026-04' }
 		},
-		mark: 'VHDL'
+		image: {
+			src: 'media/projects/fpga/IMG_6352.jpg',
+			alt: 'Digilent Basys 3 FPGA development board with a seven-segment display, switches, and pushbuttons',
+			width: 1920,
+			height: 1440
+		}
 	},
 	{
 		id: 'desk-companion',
