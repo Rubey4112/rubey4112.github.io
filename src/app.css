@@ -610,25 +610,16 @@ a:hover {
 
 .links-page {
 	padding-block: clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem);
-	font-family: Archivo, 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
 .links-card {
-	--links-bg: #0b1c28;
-	--links-surface: #122a38;
-	--links-surface-hover: #183242;
-	--links-chip: #243746;
-	--links-text: #ffffff;
-	--links-muted: #a8b6bf;
-	--links-accent: #f58220;
-
-	max-width: 30rem;
+	max-width: 32rem;
 	margin-inline: auto;
 	padding: 1rem 1rem 1.25rem;
-	border-radius: 1.25rem;
-	background: var(--links-bg);
-	color: var(--links-text);
-	box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.22);
+	border: 1px solid var(--line);
+	border-top: 4px solid var(--accent);
+	background: var(--bg);
+	color: var(--text);
 }
 
 .links-cover {
@@ -636,15 +627,14 @@ a:hover {
 	place-content: center;
 	min-height: 7.5rem;
 	padding: 1.25rem;
-	border: 1px solid var(--links-accent);
-	border-radius: 1rem;
-	background: #ffffff;
-	color: #171717;
+	background: var(--band-bg);
+	color: var(--band-text);
 	text-align: center;
 }
 
 .links-cover-name {
 	margin: 0;
+	font-family: Archivo, 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
 	font-size: 2rem;
 	font-weight: 800;
 	letter-spacing: -0.05em;
@@ -653,7 +643,7 @@ a:hover {
 
 .links-cover-tag {
 	margin: 0.45rem 0 0;
-	color: #5e5e58;
+	color: var(--band-muted);
 	font-size: 0.72rem;
 	font-weight: 700;
 	letter-spacing: 0.16em;
@@ -665,11 +655,11 @@ a:hover {
 	width: 6.75rem;
 	height: 6.75rem;
 	margin: -3.25rem 0 0 0.75rem;
-	border: 3px solid var(--links-accent);
+	border: 3px solid var(--accent);
 	border-radius: 50%;
 	object-fit: cover;
 	object-position: center 12%;
-	background: var(--links-surface);
+	background: var(--mark);
 }
 
 .links-profile {
@@ -678,28 +668,29 @@ a:hover {
 
 .links-profile h1 {
 	margin: 0;
-	font-family: Archivo, 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
-	font-size: 1.55rem;
-	font-weight: 800;
-	letter-spacing: -0.02em;
-	line-height: 1.15;
+	font-size: clamp(2.4rem, 8vw, 3.2rem);
 }
 
 .links-tagline {
-	margin: 0.3rem 0 0;
-	color: var(--links-muted);
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.4;
+	max-width: 16em;
+	margin: 0.65rem 0 0;
+	font-family: Newsreader, Georgia, serif;
+	font-size: 1.4rem;
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	line-height: 1.25;
 }
 
 .links-meta {
-	margin-top: 0.85rem;
+	margin-top: 0.95rem;
 	padding-left: 0.8rem;
-	border-left: 3px solid var(--links-accent);
-	color: #d6dee3;
-	font-size: 0.88rem;
-	line-height: 1.45;
+	border-left: 3px solid var(--accent);
+	color: var(--muted);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1.55;
+	text-transform: uppercase;
 }
 
 .links-meta p {
@@ -717,12 +708,14 @@ a:hover {
 
 .links-chips li {
 	padding: 0.32rem 0.65rem;
+	border: 1px solid var(--line);
 	border-radius: 999px;
-	background: var(--links-chip);
-	color: var(--links-text);
-	font-size: 0.75rem;
-	font-weight: 600;
+	color: var(--muted);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
 	line-height: 1.3;
+	text-transform: uppercase;
 }
 
 .links-actions {
@@ -736,102 +729,87 @@ a:hover {
 	display: grid;
 	place-items: center;
 	min-height: 3rem;
-	border-radius: 0.65rem;
-	background: var(--links-accent);
-	color: #ffffff;
 	text-decoration: none;
 }
 
 .links-save {
 	flex: 1;
 	padding-inline: 1rem;
+	background: #ff4c00;
+	color: #171717;
+	font-family: Archivo, 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+	font-size: 0.8rem;
 	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.links-save:hover {
+	background: #ff6a2c;
+	text-decoration: none;
 }
 
 .links-email-action {
 	width: 3rem;
 	flex: 0 0 3rem;
+	border: 1px solid var(--line);
+	color: var(--text);
+}
+
+.links-email-action:hover {
+	border-color: var(--accent);
+	color: var(--link);
+	text-decoration: none;
 }
 
 .links-email-action svg {
 	width: 1.35rem;
 	height: 1.35rem;
-	fill: currentColor;
-}
-
-.links-save:hover,
-.links-email-action:hover {
-	background: #ff8f3d;
-	text-decoration: none;
 }
 
 .links-list {
-	display: grid;
-	gap: 0.7rem;
 	list-style: none;
-	margin: 1rem 0 0;
+	margin: 1.25rem 0 0;
 	padding: 0;
+	border-bottom: 1px solid var(--line);
 }
 
 .links-item {
 	display: flex;
 	align-items: center;
-	gap: 0.85rem;
-	min-height: 4.1rem;
-	padding: 0.55rem 0.9rem 0.55rem 0.6rem;
-	border-radius: 0.8rem;
-	background: var(--links-surface);
-	color: var(--links-text);
+	gap: 0.9rem;
+	min-height: 4.25rem;
+	padding: 0.65rem 0.35rem;
+	border-top: 1px solid var(--line);
+	color: var(--text);
 	text-decoration: none;
 	transition: background-color 160ms ease;
 }
 
 .links-item:hover {
-	background: var(--links-surface-hover);
+	background: var(--mark);
 	text-decoration: none;
+}
+
+.links-item:hover .links-item-label {
+	color: var(--link);
 }
 
 .links-icon {
 	display: grid;
 	place-items: center;
-	width: 3rem;
-	height: 3rem;
-	flex: 0 0 3rem;
+	width: 2.85rem;
+	height: 2.85rem;
+	flex: 0 0 2.85rem;
+	border: 1px solid var(--line);
 	border-radius: 50%;
-	color: #ffffff;
+	background: var(--mark);
+	color: var(--text);
 }
 
 .links-icon svg {
-	width: 1.55rem;
-	height: 1.55rem;
-}
-
-.links-icon-text {
-	font-size: 1.05rem;
-	font-weight: 800;
-	letter-spacing: -0.03em;
-	line-height: 1;
-}
-
-.links-icon--portfolio {
-	background: var(--links-accent);
-}
-
-.links-icon--linkedin {
-	background: #0a66c2;
-}
-
-.links-icon--github {
-	background: #24292f;
-	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
-}
-
-.links-icon--instagram {
-	background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
-}
-
-.links-icon--email {
-	background: #1a73e8;
+	width: 1.45rem;
+	height: 1.45rem;
 }
 
 .links-item-text {
@@ -843,7 +821,6 @@ a:hover {
 
 .links-item-label {
 	overflow: hidden;
-	font-size: 1rem;
 	font-weight: 800;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -851,14 +828,14 @@ a:hover {
 
 .links-item-subtitle {
 	overflow: hidden;
-	color: var(--links-muted);
-	font-size: 0.82rem;
+	color: var(--muted);
+	font-size: 0.88rem;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
 .links-arrow {
-	color: var(--links-text);
+	color: var(--muted);
 	font-size: 1.7rem;
 	font-weight: 300;
 	line-height: 1;
